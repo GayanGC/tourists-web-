@@ -19,7 +19,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['server/**/*.{js,mjs}'],
+    files: ['server/**/*.{js,mjs}', 'api/**/*.{js,mjs}'],
     extends: [js.configs.recommended],
     languageOptions: {
       globals: {

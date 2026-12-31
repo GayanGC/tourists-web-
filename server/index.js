@@ -6,17 +6,18 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import reviewRoutes from './routes/reviewRoutes.js';
-
-// Load environment variables from .env file
-dotenv.config();
+import { connectDB } from './db.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distPath = path.resolve(__dirname, '../dist');
 
+// Load environment variables from server/.env and root .env
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+dotenv.config();
+
 const app = express();
 const PORT = process.env.PORT || 5000;
-const MONGODB_URI = process.env.MONGODB_URI;
 
 // ── Middlewares ─────────────────────────────────────────────────────────────
 app.use(
@@ -89,21 +90,16 @@ app.use((err, req, res, _next) => {
 
 // ── Database Connection & Server Bootstrap ──────────────────────────────────
 async function startServer() {
-  if (!MONGODB_URI) {
+  if (!process.env.MONGODB_URI) {
     console.warn('\n' + '='.repeat(70));
     console.warn('⚠️  WARNING: MONGODB_URI environment variable is not defined!');
     console.warn('   Please configure server/.env or environment variables in your cloud host:');
     console.warn('   MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/premier_tours');
     console.warn('='.repeat(70) + '\n');
   } else {
-    try {
-      console.log('⏳ Connecting to MongoDB Atlas...');
-      await mongoose.connect(MONGODB_URI, {
-        serverSelectionTimeoutMS: 8000,
-      });
-      console.log('✅ Connected to MongoDB Atlas successfully!');
-    } catch (err) {
-      console.error('❌ Failed to connect to MongoDB Atlas:', err.message);
+    console.log('⏳ Connecting to MongoDB Atlas...');
+    const conn = await connectDB();
+    if (!conn) {
       console.warn('   Server is running in offline database mode until connection is established.');
     }
   }
@@ -115,6 +111,10 @@ async function startServer() {
   });
 }
 
-startServer();
+// Only start the HTTP listener when run directly (not when imported by Vercel serverless)
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (!process.env.VERCEL && isDirectRun) {
+  startServer();
+}
 
 export default app;
