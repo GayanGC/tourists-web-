@@ -26,7 +26,7 @@ function createTransporter() {
  * @param {Object} review - The saved Review document
  */
 export async function sendNewReviewNotification(review) {
-  const recipient = process.env.NOTIFICATION_EMAIL || 'lankatoursp@gmail.com';
+  const recipient = process.env.NOTIFICATION_EMAIL || 'aberathna468@gmail.com';
   const adminUrl = process.env.FRONTEND_URL 
     ? `${process.env.FRONTEND_URL}/?admin=true`
     : 'https://tourist-web.vercel.app/?admin=true';

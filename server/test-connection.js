@@ -69,7 +69,7 @@ async function testSMTP() {
 
     await transporter.verify();
     console.log(`   ✅ SMTP connection verified successfully for ${user}!`);
-    console.log(`   Target Notification: ${process.env.NOTIFICATION_EMAIL || 'lankatoursp@gmail.com'}\n`);
+    console.log(`   Target Notification: ${process.env.NOTIFICATION_EMAIL || 'aberathna468@gmail.com'}\n`);
     return true;
   } catch (err) {
     console.log(`   ❌ SMTP verification failed: ${err.message}`);
