@@ -15,7 +15,7 @@ const SLIDES = [
     tagline: "Watch old colonial trains steam across towering arches surrounded by lush green tea plantations."
   },
   {
-    image: "https://images.unsplash.com/photo-1588598126702-86105f2bf376?auto=format&fit=crop&w=1920&q=80",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80",
     title: "Southern Beach Paradises",
     subtitle: "Coastal Getaways",
     tagline: "Relax on golden sands under leaning palms and experience legendary Mirissa whale watching tours."
