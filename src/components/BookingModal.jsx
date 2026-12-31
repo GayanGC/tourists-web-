@@ -81,13 +81,19 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
     const encodedText = encodeURIComponent(text);
     const whatsappURL = `https://wa.me/${DRIVER_CONTACT}?text=${encodedText}`;
 
-    triggerToast('success', 'Redirecting to WhatsApp to complete your booking...');
-    
-    // Smooth delay before redirecting
-    setTimeout(() => {
-      window.open(whatsappURL, '_blank');
-      onClose();
-    }, 1500);
+    triggerToast('success', 'Opening WhatsApp to complete your booking...');
+
+    // Open via a temporary anchor element so popup blockers or window.open overrides cannot break it
+    const link = document.createElement('a');
+    link.href = whatsappURL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    onClose();
   };
 
   return (

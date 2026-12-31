@@ -22,10 +22,7 @@ export default function Navbar() {
     { name: 'Reviews', href: '#reviews' },
   ];
 
-  const handleWhatsAppChat = () => {
-    const message = encodeURIComponent(`Hello Premier Lanka Tours! I'm interested in booking a private vehicle in Sri Lanka. (Reached via ${DRIVER_CONTACT_DISPLAY})`);
-    window.open(`https://wa.me/${DRIVER_CONTACT}?text=${message}`, '_blank');
-  };
+  const whatsappUrl = `https://wa.me/${DRIVER_CONTACT}?text=${encodeURIComponent(`Hello Premier Lanka Tours! I'm interested in booking a private vehicle in Sri Lanka. (Reached via ${DRIVER_CONTACT_DISPLAY})`)}`;
 
   const handleLinkClick = (e, href) => {
     e.preventDefault();
@@ -82,13 +79,15 @@ export default function Navbar() {
 
           {/* WhatsApp CTA */}
           <div className="hidden md:block">
-            <button
-              onClick={handleWhatsAppChat}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-lg bg-emerald-700 hover:bg-emerald-600 border border-emerald-500/40 text-white text-sm font-semibold transition-colors duration-200"
             >
               <PhoneCall className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -123,13 +122,16 @@ export default function Navbar() {
             </a>
           ))}
           <div className="pt-4 pb-1">
-            <button
-              onClick={handleWhatsAppChat}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
               className="w-full min-h-[48px] flex items-center justify-center gap-2 px-5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold transition-colors"
             >
               <PhoneCall className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
