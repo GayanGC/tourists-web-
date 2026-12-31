@@ -55,32 +55,27 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
   };
 
   return (
-    <section id="rates" className="py-24 bg-slate-50 text-slate-900 relative overflow-hidden">
-      {/* Decorative BG element */}
-      <div className="absolute top-1/3 left-10 w-72 h-72 bg-amber-200/40 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-emerald-100/50 rounded-full blur-3xl -z-10"></div>
-
+    <section id="rates" className="py-16 sm:py-20 bg-slate-50 text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold tracking-widest text-emerald-700 uppercase">
-            No Hidden Fees
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-emerald-700 uppercase">
+            Fixed Pricing
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold font-display tracking-tight text-slate-900 mt-2 mb-6">
-            Fixed-Rate Airport &amp; City Transfers
+          <h2 className="text-2xl sm:text-4xl font-bold font-display tracking-tight text-slate-900 mt-2 mb-4">
+            Airport &amp; City Transfers
           </h2>
-          <div className="h-1 w-20 bg-emerald-600 mx-auto rounded-full"></div>
-          <p className="text-slate-600 mt-6 text-lg leading-relaxed">
-            Choose your pickup, destination, and preferred vehicle. All flat rates include expressway tolls, airport parking, fuel, and driver costs.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Choose your pickup, destination, and vehicle. All flat rates include expressway tolls, airport parking, fuel, and driver costs.
           </p>
         </div>
 
         {/* Vehicle Selector — horizontal cards */}
-        <div className="max-w-4xl mx-auto mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4 text-center">
+        <div className="max-w-4xl mx-auto mb-8">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">
             Step 1 — Choose Your Vehicle
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {TRANSFER_VEHICLES.map((vehicle) => {
               const isSelected = selectedVehicleId === vehicle.id;
               const c = colorMap[vehicle.color] || colorMap.emerald;
@@ -88,16 +83,16 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
                 <button
                   key={vehicle.id}
                   onClick={() => setSelectedVehicleId(vehicle.id)}
-                  className={`relative text-left p-5 rounded-2xl border-2 transition-all duration-300 focus:outline-none group ${
+                  className={`relative text-left p-4 sm:p-5 min-h-[44px] rounded-xl border transition-colors duration-200 focus:outline-none ${
                     isSelected
-                      ? `${c.border} ${c.bg} ring-2 ${c.ring} shadow-lg`
-                      : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-md'
+                      ? `${c.border} ${c.bg} ring-1 ${c.ring} shadow-sm`
+                      : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
                   {/* Popular badge for KDH H/R */}
                   {vehicle.id === 'kdh_hr' && (
-                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-emerald-600 text-white text-[9px] font-bold uppercase rounded-full tracking-wider whitespace-nowrap">
-                      Most Popular
+                    <span className="absolute -top-2.5 right-3 px-2 py-0.5 bg-emerald-700 text-white text-[9px] font-bold uppercase rounded tracking-wider whitespace-nowrap">
+                      Popular
                     </span>
                   )}
 
@@ -145,7 +140,7 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
         {/* Form & Card Wrapper */}
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           {/* Form Side */}
-          <div className="md:col-span-7 bg-white p-8 rounded-3xl border border-slate-200 shadow-xl shadow-slate-100/80 flex flex-col justify-between">
+          <div className="md:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <h3 className="text-xl font-bold text-slate-800 mb-1 flex items-center gap-2">
                 <Navigation className="w-5 h-5 text-emerald-600" />
@@ -242,12 +237,9 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
           </div>
 
           {/* Pricing Display Card */}
-          <div className="md:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 shadow-xl flex flex-col justify-between text-white relative overflow-hidden">
-            {/* Glossy radial blur */}
-            <div className="absolute -top-12 -right-12 w-44 h-44 bg-emerald-600/20 rounded-full blur-2xl"></div>
-
+          <div className="md:col-span-5 bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 flex flex-col justify-between text-white">
             <div>
-              <span className="px-3 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase rounded-md tracking-wider">
+              <span className="inline-block px-2.5 py-1 bg-amber-500/15 text-amber-400 border border-amber-500/25 text-[11px] font-semibold uppercase rounded tracking-wider">
                 Direct Driver Price
               </span>
               <h4 className="text-lg font-bold text-slate-300 mt-6 leading-tight">
@@ -296,7 +288,7 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
 
             <button
               onClick={handleBookClick}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold tracking-wide transition-all duration-300 shadow-lg shadow-emerald-950/50 hover:shadow-emerald-500/20 group"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold tracking-wide transition-colors duration-200 group"
             >
               <span>Book This Transfer</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

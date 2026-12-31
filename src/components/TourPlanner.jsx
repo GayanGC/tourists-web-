@@ -116,21 +116,18 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
   };
 
   return (
-    <section id="planner" className="py-24 bg-slate-900 text-white relative">
-      <div className="absolute top-0 right-10 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl -z-10"></div>
-
+    <section id="planner" className="py-16 sm:py-20 bg-slate-900 text-white border-t border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-emerald-400 uppercase">
             Tailor-Made Itineraries
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold font-display tracking-tight text-white mt-2 mb-6">
+          <h2 className="text-2xl sm:text-4xl font-bold font-display tracking-tight text-white mt-2 mb-4">
             Interactive Tour Planner
           </h2>
-          <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
-          <p className="text-slate-400 mt-6 text-lg leading-relaxed">
-            Choose a curated preset loop or design your own Sri Lankan itinerary. Select your vehicle, pick stops, adjust days, and watch your private quote update live.
+          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Choose a curated preset loop or design your own Sri Lankan itinerary. Select your vehicle, pick stops, and adjust days.
           </p>
         </div>
 
@@ -144,7 +141,7 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
               <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
                 Select Your Vehicle
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {VEHICLES.map((vehicle) => {
                   const isSelected = selectedVehicleId === vehicle.id;
                   const c = colorMap[vehicle.color] || colorMap.emerald;
@@ -152,20 +149,20 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
                     <button
                       key={vehicle.id}
                       onClick={() => setSelectedVehicleId(vehicle.id)}
-                      className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-300 focus:outline-none ${
+                      className={`relative text-left p-4 min-h-[44px] rounded-xl border transition-colors duration-200 focus:outline-none ${
                         isSelected
-                          ? `${c.border} ${c.bg} ring-2 ${c.ring}`
-                          : 'border-slate-700 bg-slate-900/30 hover:border-slate-600 hover:bg-slate-900/50'
+                          ? `${c.border} ${c.bg} ring-1 ${c.ring}`
+                          : 'border-slate-800 bg-slate-950/50 hover:border-slate-700'
                       }`}
                     >
                       {/* Tour-only badge */}
                       {vehicle.tourOnly && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-orange-500 text-white text-[8px] font-bold uppercase rounded-full tracking-wider whitespace-nowrap flex items-center gap-0.5">
+                        <span className="absolute -top-2 right-3 px-2 py-0.5 bg-orange-500 text-white text-[8px] font-bold uppercase rounded tracking-wider whitespace-nowrap flex items-center gap-0.5">
                           <Mountain className="w-2.5 h-2.5" /> Tours Only
                         </span>
                       )}
                       {vehicle.id === 'kdh_hr' && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-emerald-500 text-white text-[8px] font-bold uppercase rounded-full tracking-wider whitespace-nowrap">
+                        <span className="absolute -top-2 right-3 px-2 py-0.5 bg-emerald-600 text-white text-[9px] font-bold uppercase rounded tracking-wider whitespace-nowrap">
                           Popular
                         </span>
                       )}
@@ -202,12 +199,12 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
             </div>
 
             {/* Planner Type Tabs */}
-            <div className="flex p-1 bg-slate-950/60 border border-slate-800 rounded-2xl">
+            <div className="flex p-1 bg-slate-950 border border-slate-800 rounded-xl">
               <button
                 onClick={() => handleSelectPlannerType('preset')}
-                className={`flex-1 py-3 text-sm font-semibold rounded-xl transition-all ${
+                className={`flex-1 min-h-[44px] py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-colors ${
                   plannerType === 'preset'
-                    ? 'bg-emerald-600 text-white shadow-md'
+                    ? 'bg-emerald-700 text-white'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -215,9 +212,9 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
               </button>
               <button
                 onClick={() => handleSelectPlannerType('custom')}
-                className={`flex-1 py-3 text-sm font-semibold rounded-xl transition-all ${
+                className={`flex-1 min-h-[44px] py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-colors ${
                   plannerType === 'custom'
-                    ? 'bg-emerald-600 text-white shadow-md'
+                    ? 'bg-emerald-700 text-white'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -226,30 +223,30 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
             </div>
 
             {/* Inputs Wrapper */}
-            <div className="bg-slate-800/30 border border-slate-700/60 backdrop-blur-sm p-6 sm:p-8 rounded-3xl space-y-6">
+            <div className="bg-slate-950/60 border border-slate-800 p-5 sm:p-7 rounded-2xl space-y-6">
 
               {/* Pickup location */}
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                   Start From
                 </label>
-                <div className="flex gap-4">
+                <div className="flex gap-3">
                   <button
                     onClick={() => setStartPoint('bia')}
-                    className={`flex-1 py-2.5 px-4 rounded-xl border text-sm font-medium transition-all ${
+                    className={`flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border text-sm font-medium transition-colors ${
                       startPoint === 'bia'
                         ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
-                        : 'border-slate-700 bg-slate-900/40 text-slate-400 hover:text-white hover:border-slate-500'
+                        : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white hover:border-slate-700'
                     }`}
                   >
                     BIA Airport
                   </button>
                   <button
                     onClick={() => setStartPoint('colombo')}
-                    className={`flex-1 py-2.5 px-4 rounded-xl border text-sm font-medium transition-all ${
+                    className={`flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border text-sm font-medium transition-colors ${
                       startPoint === 'colombo'
                         ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
-                        : 'border-slate-700 bg-slate-900/40 text-slate-400 hover:text-white hover:border-slate-500'
+                        : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white hover:border-slate-700'
                     }`}
                   >
                     Colombo City
@@ -337,17 +334,17 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
                       Select Destinations to Add to Route
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                       {Object.entries(DESTINATIONS).map(([key, dest]) => {
                         const isChecked = customStops.includes(key);
                         return (
                           <div
                             key={key}
                             onClick={() => handleCustomStopToggle(key)}
-                            className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all duration-200 select-none ${
+                            className={`px-3 py-2.5 min-h-[44px] rounded-xl border flex items-center justify-between cursor-pointer transition-colors duration-150 select-none ${
                               isChecked
                                 ? 'border-emerald-500 bg-emerald-500/10 text-white'
-                                : 'border-slate-700 bg-slate-900/30 text-slate-400 hover:border-slate-500 hover:text-white'
+                                : 'border-slate-800 bg-slate-900/50 text-slate-400 hover:border-slate-700 hover:text-white'
                             }`}
                           >
                             <span className="text-xs font-medium">{dest.name}</span>
@@ -378,41 +375,41 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
             </div>
 
             {/* Price Breakdown and Booking Summary */}
-            <div className="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div className="bg-slate-950 border border-slate-800 p-5 sm:p-7 rounded-2xl flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-5">
               <div className="text-left w-full">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
                   {selectedVehicle.emoji} {selectedVehicle.name} — All-In Driver Quote
                 </span>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-amber-400 text-2xl font-bold font-display">LKR</span>
-                  <span className="text-4xl sm:text-5xl font-bold font-display tracking-tight text-white leading-none">
+                  <span className="text-amber-400 text-xl sm:text-2xl font-bold font-display">LKR</span>
+                  <span className="text-3xl sm:text-5xl font-bold font-display tracking-tight text-white leading-none">
                     {grandTotalLKR.toLocaleString()}
                   </span>
                 </div>
-                <p className="text-emerald-400 text-base font-bold font-display mt-2">
+                <p className="text-emerald-400 text-sm sm:text-base font-bold font-display mt-1.5">
                   ~ ${grandTotalUSD} USD
                 </p>
 
                 {/* Micro Breakout */}
-                <div className="mt-4 flex flex-wrap gap-4 text-[10px] text-slate-400 font-medium">
+                <div className="mt-3 flex flex-wrap gap-3 sm:gap-4 text-[11px] text-slate-400 font-medium">
                   <div>
-                    Rate: <span className="text-white font-bold">LKR {vehicleRatePerDayLKR.toLocaleString()}/day</span>
+                    Rate: <span className="text-white font-semibold">LKR {vehicleRatePerDayLKR.toLocaleString()}/day</span>
                   </div>
                   <div>
-                    Duration: <span className="text-white font-bold">{totalDays} days</span>
+                    Duration: <span className="text-white font-semibold">{totalDays} days</span>
                   </div>
                   <div>
-                    Total: <span className="text-white font-bold">LKR {grandTotalLKR.toLocaleString()}</span>
+                    Total: <span className="text-white font-semibold">LKR {grandTotalLKR.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={handleBookClick}
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base tracking-wide transition-all shadow-lg shadow-emerald-950/60 hover:-translate-y-0.5 hover:shadow-emerald-500/20 group"
+                className="w-full sm:w-auto shrink-0 min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base tracking-wide transition-colors group"
               >
                 <span>Book This Tour</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>

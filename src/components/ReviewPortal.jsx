@@ -53,8 +53,8 @@ function ReviewCard({ rev, adminActions, showStatusBadge }) {
   const isSeed = String(rev.id).startsWith('seed_');
 
   return (
-    <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col sm:flex-row gap-6 hover:shadow-2xl hover:border-slate-200 transition-all duration-300">
-      <div className="w-full sm:w-40 h-40 shrink-0 rounded-2xl overflow-hidden border border-slate-100 bg-slate-100">
+    <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-5 hover:border-slate-300 transition-colors duration-200">
+      <div className="w-full sm:w-36 h-44 sm:h-36 shrink-0 rounded-xl overflow-hidden border border-slate-100 bg-slate-100">
         {rev.image ? (
           <img
             src={rev.image}
@@ -482,20 +482,19 @@ export default function ReviewPortal({ triggerToast }) {
   // RENDER
   // ════════════════════════════════════════════════════════════════════════════
   return (
-    <section id="reviews" className="py-24 bg-slate-50 text-slate-900 relative">
+    <section id="reviews" className="py-16 sm:py-20 bg-slate-50 text-slate-900 relative border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Section Header ── */}
-        <div className="text-center max-w-3xl mx-auto mb-16 relative">
-          <span className="text-xs font-bold tracking-widest text-emerald-700 uppercase">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 relative">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-emerald-700 uppercase">
             Traveler Diaries
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold font-display tracking-tight text-slate-900 mt-2 mb-6">
+          <h2 className="text-2xl sm:text-4xl font-bold font-display tracking-tight text-slate-900 mt-2 mb-4">
             Loved by Travelers Worldwide
           </h2>
-          <div className="h-1 w-20 bg-emerald-600 mx-auto rounded-full"></div>
-          <p className="text-slate-600 mt-6 text-lg leading-relaxed">
-            Read real feedback from international tourists who discovered Sri Lanka in our comfortable private vehicles. Leave your own story below!
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Read real feedback from international guests who explored Sri Lanka in our private vehicles, or share your own trip story below.
           </p>
 
           {/* Hidden admin toggle — lock icon */}
@@ -760,7 +759,7 @@ export default function ReviewPortal({ triggerToast }) {
           </div>
 
           {/* ── Review Submission Form ── */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 text-white shadow-2xl sticky top-28">
+          <div className="lg:col-span-5 bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 text-white lg:sticky lg:top-24">
             <h3 className="text-xl font-bold font-display mb-1.5 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-400" />
               Share Your Experience
@@ -904,7 +903,7 @@ export default function ReviewPortal({ triggerToast }) {
               <button
                 type="submit"
                 disabled={status === STATUS.LOADING}
-                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-emerald-800 disabled:cursor-not-allowed text-white font-bold rounded-xl tracking-wider shadow-lg shadow-emerald-950/40 hover:-translate-y-0.5 disabled:translate-y-0 transition-all text-xs uppercase flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] bg-emerald-700 hover:bg-emerald-600 disabled:bg-emerald-900 disabled:cursor-not-allowed text-white font-semibold rounded-xl tracking-wide transition-colors text-xs uppercase flex items-center justify-center gap-2"
               >
                 {status === STATUS.LOADING ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Submitting Review…</>

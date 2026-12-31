@@ -40,7 +40,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-slate-900 min-h-screen text-slate-100 flex flex-col font-sans select-none overflow-x-hidden antialiased">
+    <div className="bg-slate-900 min-h-screen text-slate-100 flex flex-col font-sans overflow-x-hidden antialiased">
       {/* Navigation Header */}
       <Navbar />
 
@@ -66,11 +66,8 @@ export default function App() {
       <ReviewPortal triggerToast={triggerToast} />
 
       {/* Premium Footer */}
-      <footer className="bg-slate-950 text-slate-400 py-16 border-t border-slate-900 relative overflow-hidden">
-        {/* Decorative Grid Lines */}
-        <div className="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#334155_1px,transparent_1px),linear-gradient(to_bottom,#334155_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <footer className="bg-slate-950 text-slate-400 py-14 border-t border-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
             
             {/* About Premier Lanka Tours */}

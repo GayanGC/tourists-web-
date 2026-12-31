@@ -53,7 +53,7 @@ export default function HeroSlider() {
   };
 
   return (
-    <section id="home" className="relative h-screen min-h-[600px] w-full overflow-hidden bg-slate-950">
+    <section id="home" className="relative h-[88vh] min-h-[560px] sm:h-screen w-full overflow-hidden bg-slate-950">
       {/* Slides Container */}
       <div className="absolute inset-0 w-full h-full">
         {SLIDES.map((slide, idx) => (
@@ -63,90 +63,94 @@ export default function HeroSlider() {
               idx === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
             }`}
           >
-            {/* Image Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-900/40 to-slate-950/80 z-10"></div>
+            {/* Editorial contrast scrim */}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/40 z-10"></div>
             <img
               src={slide.image}
               alt={slide.title}
-              className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-[6000ms]"
-              style={{ transform: idx === current ? 'scale(1.0)' : 'scale(1.05)' }}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[6000ms]"
+              style={{ transform: idx === current ? 'scale(1.0)' : 'scale(1.04)' }}
             />
           </div>
         ))}
       </div>
 
-      {/* Slide Navigation Buttons */}
+      {/* Desktop Slide Navigation Buttons (hidden on mobile to prevent text overlap) */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-white/20 bg-slate-900/30 backdrop-blur-sm text-white flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-500 hover:scale-105 transition-all duration-300"
+        className="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-white/25 bg-slate-950/45 text-white items-center justify-center hover:bg-emerald-700 hover:border-emerald-600 transition-colors duration-200"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-6 h-6" />
+        <ChevronLeft className="w-5 h-5" />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-white/20 bg-slate-900/30 backdrop-blur-sm text-white flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-500 hover:scale-105 transition-all duration-300"
+        className="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-white/25 bg-slate-950/45 text-white items-center justify-center hover:bg-emerald-700 hover:border-emerald-600 transition-colors duration-200"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-6 h-6" />
+        <ChevronRight className="w-5 h-5" />
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
         {SLIDES.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setCurrent(idx)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              idx === current ? 'w-8 bg-emerald-500' : 'w-2 bg-white/40 hover:bg-white/70'
-            }`}
+            className="p-2 flex items-center justify-center"
             aria-label={`Go to slide ${idx + 1}`}
-          ></button>
+          >
+            <span
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                idx === current ? 'w-7 bg-amber-400' : 'w-2 bg-white/45 hover:bg-white/75'
+              }`}
+            />
+          </button>
         ))}
       </div>
 
       {/* Main Hero Content */}
-      <div className="absolute inset-0 z-15 flex items-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="max-w-3xl text-left">
+      <div className="absolute inset-0 z-15 flex items-center pt-16 sm:pt-0">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+          <div className="max-w-2xl text-left">
             {SLIDES.map((slide, idx) => (
               <div
                 key={idx}
                 className={`transition-all duration-700 ease-out ${
                   idx === current
                     ? 'opacity-100 translate-y-0 relative'
-                    : 'opacity-0 translate-y-8 absolute pointer-events-none'
+                    : 'opacity-0 translate-y-6 absolute pointer-events-none'
                 }`}
               >
                 {idx === current && (
                   <>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30 mb-4 animate-fade-in">
+                    <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-400 mb-3">
                       {slide.subtitle}
                     </span>
-                    <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold font-display text-white tracking-tight leading-none mb-6">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
                       {slide.title.split(',')[0]}
                       {slide.title.includes(',') && (
-                        <span className="block text-emerald-400 text-3xl sm:text-5xl md:text-6xl mt-2">
+                        <span className="block text-emerald-400 text-2xl sm:text-4xl md:text-5xl mt-1.5">
                           {slide.title.split(',')[1]}
                         </span>
                       )}
                     </h1>
-                    <p className="text-lg sm:text-xl text-slate-300 max-w-xl mb-8 leading-relaxed">
+                    <p className="text-base sm:text-lg text-slate-200 max-w-xl mb-7 sm:mb-8 leading-relaxed">
                       {slide.tagline}
                     </p>
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                       <button
                         onClick={() => scrollToSection('#planner')}
-                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-lg shadow-emerald-950/40 hover:-translate-y-0.5 hover:shadow-emerald-500/20 transition-all duration-300 group"
+                        className="inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-lg bg-emerald-700 hover:bg-emerald-600 border border-emerald-500/40 text-white font-semibold transition-colors duration-200 group"
                       >
                         <span>Plan Your Tour</span>
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </button>
                       <button
                         onClick={() => scrollToSection('#rates')}
-                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900/60 hover:bg-slate-800/80 border border-slate-700 hover:border-slate-500 text-white font-semibold shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                        className="inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-lg bg-slate-950/75 hover:bg-slate-900 border border-white/20 text-white font-semibold transition-colors duration-200"
                       >
-                        <Calendar className="w-5 h-5 text-amber-400" />
+                        <Calendar className="w-4 h-4 text-amber-400" />
                         <span>Airport Transfers</span>
                       </button>
                     </div>
