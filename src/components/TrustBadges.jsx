@@ -1,4 +1,5 @@
 import { Percent, ShieldCheck, Languages, Banknote, Users, Wind, Briefcase, Zap } from 'lucide-react';
+import { VEHICLES, EXCHANGE_RATE } from '../utils/pricing';
 
 const ADVANTAGES = [
   {
@@ -129,6 +130,65 @@ export default function TrustBadges() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Complete Fleet & Daily Tour Rates */}
+        <div className="mt-16">
+          <div className="text-center mb-10">
+            <span className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
+              Daily Tour Fleet
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-bold font-display text-white mt-2">
+              Transparent Per-Day Vehicle Rates
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {VEHICLES.map((vehicle) => {
+              const rateUSD = Math.round(vehicle.tourRateLKR / EXCHANGE_RATE);
+              return (
+                <div
+                  key={vehicle.id}
+                  className="relative p-6 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-emerald-500/50 hover:bg-slate-800/70 transition-all duration-300 flex flex-col justify-between"
+                >
+                  {vehicle.id === 'kdh_hr' && (
+                    <span className="absolute -top-2.5 right-5 px-2.5 py-0.5 bg-emerald-500 text-slate-950 text-[9px] font-bold uppercase rounded-full tracking-wider">
+                      Most Popular
+                    </span>
+                  )}
+                  <div>
+                    <div className="text-3xl mb-3">{vehicle.emoji}</div>
+                    <h4 className="text-base font-bold text-white leading-snug">{vehicle.name}</h4>
+                    <p className="text-xs text-emerald-400 font-medium mt-0.5">{vehicle.type}</p>
+
+                    <div className="mt-4 space-y-1.5 text-xs text-slate-400">
+                      <div className="flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <span>{vehicle.pax}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Briefcase className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <span>{vehicle.luggage}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-700/60">
+                    <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">
+                      Tour Rate
+                    </span>
+                    <div className="flex items-baseline justify-between mt-1">
+                      <span className="text-lg font-bold font-display text-amber-400">
+                        LKR {vehicle.tourRateLKR.toLocaleString()}
+                        <span className="text-xs text-slate-400 font-sans font-normal"> / day</span>
+                      </span>
+                      <span className="text-xs text-emerald-400 font-semibold">~${rateUSD}/day</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 

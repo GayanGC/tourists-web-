@@ -176,9 +176,32 @@ export default function App() {
 
           {/* Bottom Row */}
           <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <p>
-              &copy; {new Date().getFullYear()} Premier Lanka Tours. All rights reserved.
-            </p>
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+              <p>
+                &copy; {new Date().getFullYear()} Premier Lanka Tours. All rights reserved.
+              </p>
+              <span className="hidden sm:inline text-slate-700">•</span>
+              <p className="text-slate-500">
+                Designed &amp; Developed by{' '}
+                <a
+                  href="https://kinship27.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 hover:text-emerald-400 font-semibold transition-colors"
+                >
+                  KINSHIP 27
+                </a>
+                <span className="mx-1.5 text-slate-700">|</span>
+                <a
+                  href="https://wa.me/94760126663"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-emerald-400 transition-colors"
+                >
+                  WhatsApp: +94 76 012 6663
+                </a>
+              </p>
+            </div>
             <div className="flex items-center gap-4 text-slate-500">
               <span className="flex items-center gap-1">
                 Made with <Heart className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" /> for Sri Lankan Tourism

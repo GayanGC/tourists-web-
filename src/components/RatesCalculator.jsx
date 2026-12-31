@@ -26,12 +26,12 @@ const colorMap = {
 export default function RatesCalculator({ onBookTransfer, triggerToast }) {
   const [startPoint, setStartPoint] = useState('bia');
   const [destination, setDestination] = useState('kandy');
-  const [selectedVehicleId, setSelectedVehicleId] = useState('kdh');
+  const [selectedVehicleId, setSelectedVehicleId] = useState('kdh_hr');
 
   const startName = START_COORDS[startPoint]?.name || 'Airport';
   const destData = DESTINATIONS[destination];
   const rateData = destData?.rates[startPoint];
-  const selectedVehicle = TRANSFER_VEHICLES.find(v => v.id === selectedVehicleId) || TRANSFER_VEHICLES[2];
+  const selectedVehicle = TRANSFER_VEHICLES.find(v => v.id === selectedVehicleId) || TRANSFER_VEHICLES[0];
 
   // Apply vehicle price multiplier to the KDH base rate
   const computedPriceUSD = rateData
@@ -80,7 +80,7 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
           <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4 text-center">
             Step 1 — Choose Your Vehicle
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {TRANSFER_VEHICLES.map((vehicle) => {
               const isSelected = selectedVehicleId === vehicle.id;
               const c = colorMap[vehicle.color] || colorMap.emerald;
@@ -94,8 +94,8 @@ export default function RatesCalculator({ onBookTransfer, triggerToast }) {
                       : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-md'
                   }`}
                 >
-                  {/* Popular badge for KDH */}
-                  {vehicle.id === 'kdh' && (
+                  {/* Popular badge for KDH H/R */}
+                  {vehicle.id === 'kdh_hr' && (
                     <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-emerald-600 text-white text-[9px] font-bold uppercase rounded-full tracking-wider whitespace-nowrap">
                       Most Popular
                     </span>

@@ -28,22 +28,17 @@ const colorMap = {
   }
 };
 
-// KDH base rate per day for tour (per PRESET_ROUTES costPerDayUSD)
-const KDH_RATE_PRESET_1 = 65;
-const KDH_RATE_PRESET_2 = 60;
-const KDH_RATE_CUSTOM = 65;
-
 export default function TourPlanner({ onBookTour, triggerToast }) {
   const [plannerType, setPlannerType] = useState('preset');
   const [selectedPreset, setSelectedPreset] = useState('route2');
   const [startPoint, setStartPoint] = useState('bia');
-  const [selectedVehicleId, setSelectedVehicleId] = useState('kdh');
+  const [selectedVehicleId, setSelectedVehicleId] = useState('kdh_hr');
 
   // Custom Checklist State
   const [customStops, setCustomStops] = useState(['negombo', 'sigiriya', 'kandy']);
   const [customDays, setCustomDays] = useState(5);
 
-  const selectedVehicle = VEHICLES.find(v => v.id === selectedVehicleId) || VEHICLES[2];
+  const selectedVehicle = VEHICLES.find(v => v.id === selectedVehicleId) || VEHICLES[0];
 
   // Helper: Get active stops list based on planner type
   const getActiveStops = () => {
@@ -66,14 +61,11 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
   const activeStops = getActiveStops();
   const totalDays = getTotalDays();
 
-  // KDH base rate per day
-  const kdhBaseRatePerDay = plannerType === 'preset'
-    ? (selectedPreset === 'route1' ? KDH_RATE_PRESET_1 : KDH_RATE_PRESET_2)
-    : KDH_RATE_CUSTOM;
-
-  // Apply vehicle multiplier
-  const vehicleRatePerDay = Math.round(kdhBaseRatePerDay * selectedVehicle.priceMultiplier);
-  const grandTotalUSD = vehicleRatePerDay * totalDays;
+  // Direct per-day LKR rate and automatic USD equivalent
+  const vehicleRatePerDayLKR = selectedVehicle.tourRateLKR;
+  const grandTotalLKR = vehicleRatePerDayLKR * totalDays;
+  const vehicleRatePerDay = Math.round(vehicleRatePerDayLKR / EXCHANGE_RATE);
+  const grandTotalUSD = Math.round(grandTotalLKR / EXCHANGE_RATE);
 
   // Toggle stop in custom checklist
   const handleCustomStopToggle = (stopKey) => {
@@ -117,7 +109,9 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
       days: totalDays,
       vehicle: selectedVehicle,
       vehicleRatePerDay,
-      priceUSD: grandTotalUSD
+      vehicleRatePerDayLKR,
+      priceUSD: grandTotalUSD,
+      priceLKR: grandTotalLKR
     });
   };
 
@@ -170,7 +164,7 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
                           <Mountain className="w-2.5 h-2.5" /> Tours Only
                         </span>
                       )}
-                      {vehicle.id === 'kdh' && (
+                      {vehicle.id === 'kdh_hr' && (
                         <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-emerald-500 text-white text-[8px] font-bold uppercase rounded-full tracking-wider whitespace-nowrap">
                           Popular
                         </span>
@@ -195,14 +189,10 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
                         </div>
                       </div>
 
-                      {/* Multiplier badge */}
+                      {/* Per-day LKR rate badge */}
                       <div className={`mt-2 pt-2 border-t ${isSelected ? 'border-slate-600' : 'border-slate-800'}`}>
-                        <span className={`text-[9px] font-bold uppercase tracking-wider ${isSelected ? c.text : 'text-slate-500'}`}>
-                          {vehicle.priceMultiplier === 1
-                            ? 'Base Rate'
-                            : vehicle.priceMultiplier < 1
-                            ? `${Math.round((1 - vehicle.priceMultiplier) * 100)}% Less`
-                            : `+${Math.round((vehicle.priceMultiplier - 1) * 100)}% More`}
+                        <span className={`text-[10px] font-bold tracking-wide ${isSelected ? c.text : 'text-slate-400'}`}>
+                          LKR {vehicle.tourRateLKR.toLocaleString()}/day
                         </span>
                       </div>
                     </button>
@@ -394,26 +384,25 @@ export default function TourPlanner({ onBookTour, triggerToast }) {
                   {selectedVehicle.emoji} {selectedVehicle.name} — All-In Driver Quote
                 </span>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-emerald-400 text-2xl font-bold font-display">$</span>
+                  <span className="text-amber-400 text-2xl font-bold font-display">LKR</span>
                   <span className="text-4xl sm:text-5xl font-bold font-display tracking-tight text-white leading-none">
-                    {grandTotalUSD}
+                    {grandTotalLKR.toLocaleString()}
                   </span>
-                  <span className="text-slate-400 text-sm font-semibold ml-1">USD</span>
                 </div>
-                <p className="text-amber-400 text-base font-bold font-display mt-2">
-                  LKR {(grandTotalUSD * EXCHANGE_RATE).toLocaleString()}
+                <p className="text-emerald-400 text-base font-bold font-display mt-2">
+                  ~ ${grandTotalUSD} USD
                 </p>
 
                 {/* Micro Breakout */}
                 <div className="mt-4 flex flex-wrap gap-4 text-[10px] text-slate-400 font-medium">
                   <div>
-                    Rate: <span className="text-white font-bold">${vehicleRatePerDay}/day</span>
+                    Rate: <span className="text-white font-bold">LKR {vehicleRatePerDayLKR.toLocaleString()}/day</span>
                   </div>
                   <div>
                     Duration: <span className="text-white font-bold">{totalDays} days</span>
                   </div>
                   <div>
-                    Total: <span className="text-white font-bold">${grandTotalUSD} USD</span>
+                    Total: <span className="text-white font-bold">LKR {grandTotalLKR.toLocaleString()}</span>
                   </div>
                 </div>
               </div>

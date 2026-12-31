@@ -92,41 +92,15 @@ export const START_COORDS = {
   colombo: { name: "Colombo City", x: 120, y: 370 }
 };
 
-// Fleet vehicles – priceMultiplier is applied against KDH base rates
-// tourOnly: true means the vehicle is NOT available for Airport Transfers
+// Fleet vehicles – tourRateLKR is the fixed daily tour rate; priceMultiplier is applied proportionally to Airport Transfers
 export const VEHICLES = [
   {
-    id: "wagon_r",
-    name: "Suzuki Wagon R",
-    type: "Budget Hatchback",
-    emoji: "🚗",
-    tagline: "Compact & economical",
-    priceMultiplier: 0.65,
-    pax: "1–2 passengers",
-    luggage: "Light luggage (1–2 bags)",
-    features: ["Fuel efficient", "City transfers", "Easy parking"],
-    color: "amber",
-    tourOnly: false
-  },
-  {
-    id: "premio",
-    name: "Toyota Premio",
-    type: "Premium Sedan",
-    emoji: "🚙",
-    tagline: "Comfortable & refined",
-    priceMultiplier: 0.80,
-    pax: "3–4 passengers",
-    luggage: "Medium luggage (3–4 bags)",
-    features: ["A/C sedan", "Smooth highways", "Great for families"],
-    color: "emerald",
-    tourOnly: false
-  },
-  {
-    id: "kdh",
-    name: "Toyota KDH Van",
-    type: "Spacious High-Roof",
+    id: "kdh_hr",
+    name: "Toyota KDH High Roof (H/R)",
+    type: "High-Roof Luxury Van",
     emoji: "🚐",
-    tagline: "Our most popular choice",
+    tagline: "Our flagship group tour van",
+    tourRateLKR: 35000,
     priceMultiplier: 1.00,
     pax: "Up to 9 passengers",
     luggage: "Heavy luggage (up to 10 bags)",
@@ -135,17 +109,46 @@ export const VEHICLES = [
     tourOnly: false
   },
   {
-    id: "hilux",
-    name: "Toyota Hilux",
-    type: "Adventure 4×4 Pickup",
-    emoji: "🛻",
-    tagline: "Built for rugged terrain",
-    priceMultiplier: 1.20,
+    id: "kdh_fr",
+    name: "Toyota KDH Flat Roof (F/R)",
+    type: "Standard Roof Tour Van",
+    emoji: "🚐",
+    tagline: "Spacious & versatile",
+    tourRateLKR: 30000,
+    priceMultiplier: 0.86,
+    pax: "Up to 7 passengers",
+    luggage: "Medium-heavy luggage (6–8 bags)",
+    features: ["Dual A/C", "Comfortable seating", "Smooth highways"],
+    color: "emerald",
+    tourOnly: false
+  },
+  {
+    id: "prius_shuttle",
+    name: "Toyota Prius / Shuttle",
+    type: "Hybrid Comfort Sedan",
+    emoji: "🚙",
+    tagline: "Quiet, eco-friendly & refined",
+    tourRateLKR: 22000,
+    priceMultiplier: 0.63,
+    pax: "2–3 passengers",
+    luggage: "Medium luggage (2–3 bags)",
+    features: ["Hybrid A/C", "Smooth ride", "Ideal for couples"],
+    color: "amber",
+    tourOnly: false
+  },
+  {
+    id: "mini_van",
+    name: "Mini Van",
+    type: "Compact Budget Van",
+    emoji: "🚗",
+    tagline: "Compact & economical",
+    tourRateLKR: 20000,
+    priceMultiplier: 0.57,
     pax: "2–4 passengers",
-    luggage: "Gear & adventure bags",
-    features: ["4WD off-road", "Mountain terrain", "Adventure ready"],
-    color: "orange",
-    tourOnly: true  // Strictly Multi-Day Tours only — NOT for Airport Transfers
+    luggage: "Light luggage (2–3 bags)",
+    features: ["Fuel efficient", "City & hill friendly", "Budget value"],
+    color: "amber",
+    tourOnly: false
   }
 ];
 

@@ -39,13 +39,16 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
     text += `📱 *WhatsApp:* ${formData.phone}\n`;
     text += `📅 *Start Date:* ${formData.startDate}\n\n`;
 
+    const totalLKR = bookingDetails.priceLKR ?? (bookingDetails.priceUSD * EXCHANGE_RATE);
+    const ratePerDayLKR = bookingDetails.vehicleRatePerDayLKR ?? (bookingDetails.vehicleRatePerDay * EXCHANGE_RATE);
+
     if (bookingDetails.type === 'transfer') {
       const start = START_COORDS[bookingDetails.startPoint]?.name || bookingDetails.startPoint;
       const dest = DESTINATIONS[bookingDetails.destination]?.name || bookingDetails.destination;
       const veh = bookingDetails.vehicle;
       
       text += `🚍 *Service Type:* Flat Airport Transfer\n`;
-      text += `🚗 *Selected Vehicle:* ${veh ? `${veh.emoji} ${veh.name} (${veh.type})` : 'Toyota KDH Van'}\n`;
+      text += `🚗 *Selected Vehicle:* ${veh ? `${veh.emoji} ${veh.name} (${veh.type})` : 'Toyota KDH High Roof (H/R)'}\n`;
       text += `📍 *From:* ${start}\n`;
       text += `📍 *To:* ${dest}\n`;
       text += `⏱️ *Est. Duration:* ${bookingDetails.time}\n`;
@@ -56,16 +59,17 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
       const veh = bookingDetails.vehicle;
       
       text += `🚍 *Service Type:* Multi-Day Private Tour (${bookingDetails.plannerType === 'preset' ? 'Curated Loop' : 'Custom Route'})\n`;
-      text += `🚗 *Selected Vehicle:* ${veh ? `${veh.emoji} ${veh.name} (${veh.type})` : 'Toyota KDH Van'}\n`;
+      text += `🚗 *Selected Vehicle:* ${veh ? `${veh.emoji} ${veh.name} (${veh.type})` : 'Toyota KDH High Roof (H/R)'}\n`;
       text += `🛫 *Start Point:* ${start}\n`;
       text += `📍 *Stops:* ${stopsNames}\n`;
-      text += `⏳ *Duration:* ${bookingDetails.days} Days\n\n`;
+      text += `⏳ *Duration:* ${bookingDetails.days} Days\n`;
+      text += `💵 *Daily Rate:* LKR ${ratePerDayLKR.toLocaleString()}/day (~$${bookingDetails.vehicleRatePerDay}/day)\n\n`;
     }
 
     text += `💰 *Private Vehicle — All-Inclusive Flat Quote:*\n`;
-    text += `• *USD Rate:* $${bookingDetails.priceUSD} USD\n`;
-    text += `• *LKR Rate:* LKR ${(bookingDetails.priceUSD * EXCHANGE_RATE).toLocaleString()} LKR\n`;
-    const vehName = bookingDetails.vehicle?.name || 'Toyota KDH van';
+    text += `• *LKR Rate:* LKR ${totalLKR.toLocaleString()} LKR\n`;
+    text += `• *USD Rate:* ~$${bookingDetails.priceUSD} USD\n`;
+    const vehName = bookingDetails.vehicle?.name || 'Toyota KDH High Roof (H/R)';
     text += `_(Includes ${vehName}, driver, fuel, expressway tolls, airport parking & driver accommodation)_\n\n`;
 
     if (formData.notes.trim()) {
@@ -134,7 +138,7 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
                   <span className="font-semibold text-white">
                     {bookingDetails.vehicle
                       ? `${bookingDetails.vehicle.emoji} ${bookingDetails.vehicle.name} (${bookingDetails.vehicle.type})`
-                      : 'Toyota KDH Van'}
+                      : 'Toyota KDH High Roof (H/R)'}
                   </span>
                 </div>
                 <div>
@@ -157,7 +161,7 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
                   <span className="font-semibold text-white">
                     {bookingDetails.vehicle
                       ? `${bookingDetails.vehicle.emoji} ${bookingDetails.vehicle.name} (${bookingDetails.vehicle.type})`
-                      : 'Toyota KDH Van'}
+                      : 'Toyota KDH High Roof (H/R)'}
                   </span>
                 </div>
                 <div>
@@ -169,7 +173,7 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
                 <div>
                   <span className="text-slate-400">Rate:</span>{' '}
                   <span className="font-semibold text-white">
-                    ${bookingDetails.vehicleRatePerDay}/day (vehicle & driver)
+                    LKR {(bookingDetails.vehicleRatePerDayLKR ?? (bookingDetails.vehicleRatePerDay * EXCHANGE_RATE)).toLocaleString()}/day (~${bookingDetails.vehicleRatePerDay}/day)
                   </span>
                 </div>
               </div>
@@ -178,14 +182,14 @@ export default function BookingModal({ isOpen, onClose, bookingDetails, triggerT
             {/* Price tag */}
             <div className="mt-4 pt-3.5 border-t border-slate-900/50 flex justify-between items-baseline">
               <span className="text-[10px] uppercase font-bold text-slate-400">
-                Fixed Van Rate (Tolls & Parking Included):
+                Fixed Vehicle Rate (Tolls & Parking Included):
               </span>
               <div className="text-right">
-                <span className="text-xl font-bold font-display text-emerald-400">
-                  ${bookingDetails.priceUSD} USD
+                <span className="text-xl font-bold font-display text-amber-400">
+                  LKR {(bookingDetails.priceLKR ?? (bookingDetails.priceUSD * EXCHANGE_RATE)).toLocaleString()}
                 </span>
-                <span className="block text-[10px] text-amber-400 font-bold font-display">
-                  LKR {(bookingDetails.priceUSD * EXCHANGE_RATE).toLocaleString()}
+                <span className="block text-[10px] text-emerald-400 font-bold font-display">
+                  ~${bookingDetails.priceUSD} USD
                 </span>
               </div>
             </div>
