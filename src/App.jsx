@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSlider from './components/HeroSlider';
 import TrustBadges from './components/TrustBadges';
@@ -14,6 +14,22 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingDetails, setBookingDetails] = useState(null);
+
+  const isAdminRoute =
+    typeof window !== 'undefined' &&
+    (new URLSearchParams(window.location.search).get('admin') === 'true' ||
+      window.location.pathname.replace(/\/+$/, '') === '/admin');
+
+  useEffect(() => {
+    if (!isAdminRoute) return;
+    const timer = setTimeout(() => {
+      const reviewsEl = document.querySelector('#reviews');
+      if (reviewsEl) {
+        reviewsEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [isAdminRoute]);
 
   // Helper: Trigger toast notifications
   const triggerToast = (type, message) => {
@@ -63,7 +79,7 @@ export default function App() {
       />
 
       {/* Traveler Reviews with Client Base64 Image Upload */}
-      <ReviewPortal triggerToast={triggerToast} />
+      <ReviewPortal triggerToast={triggerToast} initialAdmin={isAdminRoute} />
 
       {/* Premium Footer */}
       <footer className="bg-slate-950 text-slate-400 py-14 border-t border-slate-900">

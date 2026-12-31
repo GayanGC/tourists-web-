@@ -204,7 +204,7 @@ function PendingCard({ rev, onApprove, onReject, onDelete }) {
 // ════════════════════════════════════════════════════════════════════════════════
 // MAIN COMPONENT
 // ════════════════════════════════════════════════════════════════════════════════
-export default function ReviewPortal({ triggerToast }) {
+export default function ReviewPortal({ triggerToast, initialAdmin = false }) {
   // ── State ──────────────────────────────────────────────────────────────────
   const [publicReviews,    setPublicReviews]    = useState([]);
   const [isLoadingPublic,  setIsLoadingPublic]  = useState(true);
@@ -213,9 +213,11 @@ export default function ReviewPortal({ triggerToast }) {
   const [activeAdminTab,   setActiveAdminTab]   = useState('pending');
   const [adminSecret,      setAdminSecret]      = useState('plt2025');
   const [isAdmin,          setIsAdmin]          = useState(() => {
+    if (initialAdmin) return true;
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      return params.get('admin') === 'true';
+      const cleanPath = window.location.pathname.replace(/\/+$/, '');
+      return params.get('admin') === 'true' || cleanPath === '/admin';
     }
     return false;
   });
